@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="Natural AI — a friendly multilingual voice assistant for everyday help.">
+  <title>Natural AI — Talk naturally</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Natural AI home">
+      <span class="brand-mark"><span></span></span>
+      <span><strong>Natural AI</strong><small>Friendly voice companion</small></span>
+    </a>
+    <div class="header-tools">
+      <span id="connectionStatus" class="connection-status"><i></i> Connected</span>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to dark theme">☾</button>
+      <button id="speakToggle" class="icon-button" type="button" aria-label="Turn voice replies off" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="welcome-panel">
+      <span class="eyebrow">PERSONAL AI COMPANION</span>
+      <h1 id="greeting">Hello, <span>how can I help?</span></h1>
+      <p class="intro">Speak naturally in Tamil, English or Hindi. No formal phrases, complicated menus or typing required.</p>
+
+      <div class="feature-list">
+        <div><span>◉</span><p><strong>Natural conversation</strong><small>It remembers where you are in the conversation</small></p></div>
+        <div><span>◎</span><p><strong>Private & respectful</strong><small>Your conversations stay on this device experience</small></p></div>
+        <div><span>✦</span><p><strong>Simple for everyone</strong><small>Designed for clear, comfortable everyday use</small></p></div>
+      </div>
+
+      <div class="quick-actions primary-actions">
+        <button id="talkAction" class="action-card talk" type="button"><span>💬</span><strong>Talk to AI</strong></button>
+        <button id="helpAction" class="action-card help" type="button"><span>❓</span><strong>Ask for Help</strong></button>
+        <button id="emergencyAction" class="action-card emergency" type="button"><span>🚨</span><strong>Emergency</strong></button>
+      </div>
+    </aside>
+
+    <section class="assistant-card" aria-label="Voice assistant">
+      <div class="language-switcher" aria-label="Language">
+        <button class="language active" data-lang="ta-IN" type="button">தமிழ்</button>
+        <button class="language" data-lang="en-IN" type="button">English</button>
+        <button class="language" data-lang="hi-IN" type="button">हिन्दी</button>
+      </div>
+
+      <div class="orb-area">
+        <div class="orb-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button id="micButton" class="mic-button" type="button" aria-label="Start talking">
+          <span id="micIcon" class="mic-icon" aria-hidden="true">🎙️</span>
+          <span id="micLabel">TAP TO TALK</span>
+        </button>
+      </div>
+
+      <div id="liveStatus" class="live-status" role="status">Tap the microphone and speak naturally</div>
+      <small id="headerStatus" class="sr-only">Ready to listen</small>
+
+      <section id="conversation" class="conversation" aria-live="polite">
+        <div class="conversation-heading"><span>Conversation</span><button id="clearButton" type="button">Clear</button></div>
+        <div id="messages" class="messages">
+          <div class="bubble assistant">
+            <span>Natural AI</span>
+            <p id="welcomeMessage">வணக்கம்! நான் இருக்கிறேன். என்ன உதவி வேண்டும்?</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-entry">
+        <label class="sr-only" for="messageInput">Type a message instead</label>
+        <input id="messageInput" type="text" placeholder="Or type your message here..." autocomplete="off">
+        <button id="sendButton" type="button" aria-label="Send message">➤</button>
+      </div>
+
+      <div class="utility-actions">
+        <button id="readTextButton" type="button">🔊 Read aloud</button>
+        <button id="privacyButton" type="button">🔒 Privacy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><i></i> Natural AI is not a medical or emergency service</span>
+    <span>India emergency: 112</span>
+  </footer>
+
+  <div id="privacyPanel" class="modal-panel" hidden>
+    <button class="modal-close" data-close="privacyPanel" type="button" aria-label="Close">×</button>
+    <span class="modal-icon">🔒</span>
+    <h2>Your privacy matters</h2>
+    <p>Microphone audio is processed only to provide speech recognition. AI text requests are sent to the configured AI provider. Do not share passwords, account numbers or sensitive personal details.</p>
+    <p>Allow microphone access when prompted. You can revoke it anytime in browser settings.</p>
+  </div>
+
+  <div id="emergencyPanel" class="emergency-panel" hidden>
+    <button class="modal-close" data-close="emergencyPanel" type="button" aria-label="Close">×</button>
+    <span class="modal-icon emergency-icon">!</span>
+    <h2>Do you need urgent help?</h2>
+    <p>I can help you prepare to call for help. I will not call anyone automatically.</p>
+    <a id="call112" href="tel:112" class="call-button">CALL 112</a>
+    <button id="closeEmergency" class="cancel-button" type="button">Not an emergency</button>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
